@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Proctoring System - Feature Explorer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        :root {
+            --bg: #07090d;
+            --card: #111827;
+            --primary: #6366f1;
+            --accent: #a855f7;
+            --text: #f9fafb;
+            --muted: #9ca3af;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Outfit', sans-serif; }
+        body { background: var(--bg); color: var(--text); overflow: hidden; }
+
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 4rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .slide::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at center, rgba(99, 102, 241, 0.05) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        h1 { font-size: 4rem; font-weight: 800; margin-bottom: 1rem; color: var(--text); }
+        .gradient-text { background: linear-gradient(135deg, white 0%, var(--primary) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        p.subtitle { font-size: 1.5rem; color: var(--muted); max-width: 800px; line-height: 1.6; }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+
+        .feature-card {
+            background: var(--card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .feature-card:hover { 
+            transform: translateY(-10px); 
+            border-color: var(--primary);
+        }
+
+        .icon { font-size: 3rem; margin-bottom: 1rem; }
+        .feature-card h3 { font-size: 1.25rem; margin-bottom: 0.5rem; color: var(--text); }
+        .feature-card p { font-size: 0.9rem; color: var(--muted); }
+
+        .nav-controls {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            background: var(--card);
+            border: 1px solid var(--border);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            font-weight: 700;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover { background: var(--primary); }
+        .page-indicator { color: var(--muted); font-weight: 600; }
+
+        .mermaid { background: transparent; padding: 2rem; border-radius: 1rem; }
+
+        .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+        .dot-green { background: #10b981; }
+        .dot-blue { background: #3b82f6; }
+
+        @media (max-width: 900px) {
+            .feature-grid { grid-template-columns: 1fr; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container" id="container">
+        <!-- Slide 1: Introduction -->
+        <section class="slide">
+            <h1><span class="gradient-text">Next-Gen AI Proctor</span></h1>
+            <p class="subtitle">Ensuring Academic Integrity through advanced Computer Vision and Behavioral Intelligence.</p>
+            <div style="margin-top: 3rem;">
+                <button class="nav-btn" onclick="nextSlide()">Explore Features →</button>
+            </div>
+        </section>
+
+        <!-- Slide 2: Computer Vision Core -->
+        <section class="slide">
+            <h2>Vision AI Capabilities</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">👁️</div>
+                    <h3>Gaze Tracking</h3>
+                    <p>Monitors eye movement to detect when students look away from the test paper.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👤</div>
+                    <h3>Pose Detection</h3>
+                    <p>Analyzes head orientation to identify suspicious turning or leaning.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👥</div>
+                    <h3>Crowd Check</h3>
+                    <p>Detects multiple faces in a single frame to prevent unauthorized assistance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 3: Technical Flow -->
+        <section class="slide">
+            <h2>Architecture Lifecycle</h2>
+            <div class="mermaid">
+                graph LR
+                    A[Camera Feed] --> B[DNN Detector]
+                    B --> C[Confidence Filtering]
+                    C --> D{Temporal Engine}
+                    D -->|Verified| E[Alert System]
+                    D -->|Uncertain| F[Suspicion Graph]
+                    E --> G[Evidence Capture]
+            </div>
+        </section>
+
+        <!-- Slide 4: System Integrity -->
+        <section class="slide">
+            <h2>Digital Lockdown</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📑</div>
+                    <h3>Tab Monitoring</h3>
+                    <p>Instant logging and warnings when students switch tabs or applications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">🚫</div>
+                    <h3>Input Guard</h3>
+                    <p>Copy, Paste, and Right-click restrictions to prevent external data injection.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📱</div>
+                    <h3>Object Logic</h3>
+                    <p>Identifying mobile phones, books, and unauthorized hardware (Roadmap).</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 5: Multimodal Analysis -->
+        <section class="slide">
+            <h2>Multimodal Analysis</h2>
+            <div class="feature-grid" style="max-width: 900px; justify-items: center;">
+                <div class="feature-card" style="max-width: 700px; text-align: left;">
+                    <div class="icon">🧠</div>
+                    <h3>Multimodal Analysis</h3>
+                    <p>Fuse video, audio, and behavioral telemetry to detect gaze, gestures, off-screen assistance, and collusion signals.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Slide 6: Intelligence & Analytics -->
+        <section class="slide">
+            <h2>Proctor IQ</h2>
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="icon">📊</div>
+                    <h3>Suspicion Scoring</h3>
+                    <p>Weighted metrics that provide a probability score of cheating behavior.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">📸</div>
+                    <h3>Auto-Snap</h3>
+                    <p>Captures evidence screenshots automatically during high-danger events.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="icon">👨‍⚖️</div>
+                    <h3>Appeal System</h3>
+                    <p>Allows manual override and review of AI decisions by human proctors.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div class="nav-controls">
+        <button class="nav-btn" onclick="prevSlide()">←</button>
+        <span class="page-indicator" id="indicator">1 / 6</span>
+        <button class="nav-btn" onclick="nextSlide()">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const totalSlides = 6;
+        const container = document.getElementById('container');
+        const indicator = document.getElementById('indicator');
+
+        function updateSlide() {
+            container.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            indicator.textContent = `${currentSlide + 1} / ${totalSlides}`;
+        }
+
+        function nextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updateSlide();
+            }
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        mermaid.initialize({ startOnLoad: true, theme: 'dark' });
+    </script>
+</body>
+</html>

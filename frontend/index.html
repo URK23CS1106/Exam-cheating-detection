@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced AI Proctor Dashboard</title>
+    <!-- Google Fonts & Chart.js -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Login Overlay -->
+    <div id="loginOverlay" class="login-overlay">
+        <div class="login-box">
+            <h2 id="loginTitle">Proctor Login</h2>
+            <input id="loginUsername" type="text" placeholder="Username" autocomplete="username">
+            <input id="loginPassword" type="password" placeholder="Password" autocomplete="current-password">
+            <button id="loginBtn" class="btn btn-primary-gradient">Login</button>
+            <button id="toggleRegisterBtn" class="btn btn-outline-primary">Create new account</button>
+            <p id="loginError" class="login-error"></p>
+            <div id="savedAccounts" class="saved-accounts"></div>
+        </div>
+    </div>
+
+    <!-- Student Warning Overlay -->
+    <div id="warningOverlay" class="warning-overlay">
+        <div class="warning-content">
+            <span class="warning-icon">⚠️</span>
+            <p id="warningText">Please focus on the screen</p>
+        </div>
+    </div>
+
+    <div class="app-container">
+        <header class="glass-header">
+            <div class="system-id">
+                <span class="badge">SECURE SESSION</span>
+                <a href="slides.html" target="_blank" class="badge slide-link">VIEW FEATURE SLIDES</a>
+                <h1>Advanced AI Proctoring <span class="v2">v2.0</span></h1>
+            </div>
+            <div class="live-status">
+                <div id="statusIndicator" class="indicator"></div>
+                <div class="status-info">
+                    <p class="label">System State</p>
+                    <p id="statusValue" class="value">Disconnected</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Left Panel: Control & Real-time Metrics -->
+            <aside class="side-panel">
+                <div class="card control-card">
+                    <h2>Session Controls</h2>
+                    <div class="input-group">
+                        <input id="studentName" type="text" placeholder="Student name or exam ID" autocomplete="off">
+                        <button id="secureModeBtn" class="btn btn-outline-primary">Enable Secure Mode</button>
+                    </div>
+                    <div class="btn-group">
+                        <button id="startBtn" class="btn btn-primary-gradient">Start Monitoring</button>
+                        <button id="stopBtn" class="btn btn-outline-danger" disabled>Stop Monitoring</button>
+                        <button id="toggleVideoBtn" class="btn btn-outline-primary">Show Camera Feed</button>
+                    </div>
+                </div>
+
+                <div class="card metrics-card">
+                    <h2>Real-Time Signals</h2>
+                    <div class="signal-grid">
+                        <div class="signal">
+                            <label>Suspicion Level</label>
+                            <div class="progress-bar">
+                                <div id="suspicionFill" class="fill" style="width: 0%;"></div>
+                            </div>
+                            <span id="suspicionVal">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="explainPanel" class="card explain-card">
+                    <h2>System Reasoning</h2>
+                    <div class="explanation-content">
+                        <p id="explainReason">Waiting for session start...</p>
+                        <div id="explainTag" class="tag tag-normal">STATUS: NORMAL</div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content: Graph & Logs -->
+            <main class="main-content">
+                <div id="videoCard" class="card video-card" style="display: none;">
+                    <div class="card-header">
+                        <h2>Live Proctoring Feed</h2>
+                        <span class="live-tag">REAL-TIME</span>
+                    </div>
+                    <div class="video-container">
+                        <img id="videoStream" src="" alt="Camera Feed Offline" style="width: 100%; border-radius: 1rem;">
+                    </div>
+                </div>
+
+                <div class="card graph-card">
+                    <div class="card-header">
+                        <h2>Analytics: Cheating Score Over Time</h2>
+                        <span class="live-tag">LIVE</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cheatingChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="card logs-card">
+                    <div class="card-header">
+                        <h2>Activity Timeline & Admin Control</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>Event</th>
+                                    <th>Confidence</th>
+                                    <th>Actions / Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="logsGrid">
+                                <!-- Logs injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="card review-card">
+                    <div class="card-header">
+                        <h2>Login History Review</h2>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Time</th>
+                                    <th>User</th>
+                                    <th>Result</th>
+                                </tr>
+                            </thead>
+                            <tbody id="loginHistoryBody">
+                                <!-- Login history injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

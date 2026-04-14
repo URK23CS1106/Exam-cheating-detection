@@ -1,0 +1,20 @@
+[
+  {
+    "timestamp": "2026-04-14 19:16:12",
+    "username": "merline",
+    "password_hash": "",
+    "success": false
+  },
+  {
+    "timestamp": "2026-04-14 19:16:41",
+    "username": "merlin",
+    "password_hash": "7a0a6be848151fef7c2d8ba285382b23$43aa8f242b1b35d7a34503cb64bd6797b43d003117a2037334af16d88d582d4b",
+    "success": true
+  },
+  {
+    "timestamp": "2026-04-14 19:32:33",
+    "username": "merlin",
+    "password_hash": "7a0a6be848151fef7c2d8ba285382b23$43aa8f242b1b35d7a34503cb64bd6797b43d003117a2037334af16d88d582d4b",
+    "success": true
+  }
+]
